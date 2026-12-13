@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102e32">
-<title>空島の遊び方｜NOASABA SkyBlock</title>
+<title>スカイブロックの遊び方｜のあさば</title>
 <meta name="description" content="NOASABAのスカイブロック入門。木の育て方、丸石製造機の作り方、共有島①〜⑩への行き方、個人島の作成、友達の招待と承認、持ち物と復旧キットの使い方。">
 <link rel="stylesheet" href="style.css?v=20261213f">
 <script defer src="guide.js?v=20261213f"></script>
@@ -13,7 +13,7 @@
 <header><a href="#top" class="brand"><i></i>NOASABA <span>SkyBlock</span></a><a href="#commands">コマンド一覧</a></header>
 <main id="top">
 <section id="start">
-<div class="intro"><div><h1>空島の遊び方</h1><p>小さな島で木を育て、丸石を作って、少しずつ足場を広げるゲームです。</p></div><svg viewBox="0 0 104 74" shape-rendering="crispEdges" role="img" aria-label="雲の上に浮かぶ木の生えた空島">
+<div class="intro"><div><h1>スカイブロック</h1><p>今、のあさばはメンテナンス中です。その間、みんなでスカイブロックをやっています。</p></div><svg viewBox="0 0 104 74" shape-rendering="crispEdges" role="img" aria-label="雲の上に浮かぶ木の生えた空島">
 <defs><g id="island"><path fill="#9b6140" d="M0 0h52v12h-5v5h-7v5h-9v6h-9v-5H10v-7H4v-6H0z"/><path fill="#694134" d="M0 7h8v4h8v6h9v6h6v5h-9v-5H10v-7H4v-6H0zM37 13h7v4h-7zM29 9h4v4h-4z"/><path fill="#449856" d="M0 0h52v6H42v3h-5V6H22v4h-5V6H9v3H5V6H0z"/><path fill="#aee56e" d="M0 0h52v3H0z"/></g></defs>
 <path fill="#f8d478" d="M72 8h15v15H72z"/><path fill="#d5fbf0" d="M3 16h6v-4h10v4h6v3H3zM61 29h6v-4h13v4h9v3H61zM2 60h6v-3h8v3h6v2H2z"/>
 <use href="#island" transform="translate(76 43) scale(.5)"/><use href="#island" x="12" y="40"/>
@@ -21,21 +21,24 @@
 <path fill="#286e4e" d="M18 14h6V8h16v6h6v12H18z"/><path fill="#67c758" d="M18 14h6V8h16v6h6v5H35v4H18z"/><path fill="#b8e96d" d="M24 8h16v3H24zM18 14h8v4h-8z"/>
 <path fill="#41bbd5" d="M52 40h7v26h-3v7h-4z"/><path fill="#a1eeee" d="M52 40h2v25h-2z"/><path fill="#e7ae50" d="M39 33h10v7H39z"/><path fill="#553e32" d="M39 35h10v1H39z"/><path fill="#fff2bc" d="M43 35h2v2h-2z"/>
 </svg></div>
+<h2>スカイブロックって何？</h2>
+<p>空に浮かぶ小さな島で暮らす、マイクラのサバイバルです。最初にあるのは、木が1本と、氷や溶岩入りバケツが入ったチェスト。島の下には何もありません。</p>
+<p>木を切って、落ちた苗木を植えていけば、1本の木から森が作れます。水と溶岩で丸石を作れば、島を好きなだけ広げられます。広げた先に家を建てたり、畑を作ったり、友達の家まで橋を架けたり。何を作るかは自由です。</p>
+<h2>遊び方は2つ。どっちにする？</h2>
+<div class="paths">
+<a href="#shared"><img src="items/Grass_Block.png" alt=""><span><b>みんなで遊ぶ｜共有島</b>誰でも参加できる島が10個あります。みんなで材料を集めて、一緒に島を広げていきます。</span></a>
+<a href="#own"><img src="items/oak_door.png" alt=""><span><b>ひとりでも、友達とも｜個人島</b>ひっそりひとりで遊びたい人はこちら。自分の島に、仲のいい友達だけを招くこともできます。</span></a>
+</div>
+<h2>サーバーに入るには</h2>
 <details><summary>サーバーの追加方法と接続先</summary>
 <p>Java版は「マルチプレイ」から「サーバーを追加」を選び、アドレスに <code>noasaba.com</code> と入力します。サーバー名は「NOASABA」で登録しておくと次回も見つけやすくなります。</p>
 <p>統合版で「サーバーを追加」が使える場合は、アドレスに <code>noasaba.com</code>、ポートに <code>19132</code> を入力します。現在、外部からの接続確認が取れていません。接続できない場合は運営にお知らせください。</p></details>
-<h2>ロビーに着いたら</h2>
-<p>光の門をくぐるか、チャットで <code>/my</code> を送ると、島を選ぶ画面が開きます。</p>
-<div class="paths">
-<a href="#shared"><img src="items/Grass_Block.png" alt=""><span><b>みんなと遊ぶ</b>草ブロックで空島1へ。待ち合わせなら友達と同じ番号を選びます。</span></a>
-<a href="#own"><img src="items/oak_door.png" alt=""><span><b>自分の島で始める</b>ドアで「個人島を作る」。完成したらもう一度 <code>/my</code> →「自分の島」。</span></a>
-<a href="#invite"><img src="items/writable_book.png" alt=""><span><b>友達に招待された</b>本の「届いた招待」→ 友達の名前。2回目からは地図を選びます。</span></a>
-</div>
+<p>ログインしたら、ロビーの光の門をくぐってください。島を選ぶ画面が開きます。チャットで <code>/my</code> と送っても開けます。</p>
 <a class="practice" href="#practice">棒のメニューをここで試す →</a>
 <h2>島に着いたら</h2>
 <nav aria-label="遊び方"><a href="#first">最初にやること</a><a href="#stone">丸石を作る</a><a href="#rescue">資源をなくした</a><a href="#help">困ったとき</a></nav>
 </section>
-<section id="shared"><h2>同じ番号を選ぶと合流できます</h2>
+<section id="shared"><small>共有島</small><h2>みんなで遊ぶ</h2><p>ロビーの光の門をくぐって、草ブロックの「空島 1」か、数字の付いた苗木を選んでください。同じ番号を選んだ人と合流できます。</p>
 <p>例えば「3番で遊ぼう」と決めたら、全員が <code>/my</code> を開き、数字の「3」が付いた苗木を選びます。招待は要りません。</p>
 <p>上の列が1〜5番、下の列が6〜10番です。以前から遊んでいた人の建物と荷物は、草ブロックの<strong>空島1</strong>にあります。</p>
 <aside>島ごとに持ち物が変わります。手ぶらになったら、前に遊んだ島を選び直してください。</aside>
@@ -88,7 +91,9 @@
 <div class="cmd"><span>初めての承認</span><code>/my accept Alex</code></div>
 <div class="cmd"><span>承認済みの島へ</span><code>/my visit Alex</code></div></details>
 <aside>招待は<strong>10分間</strong>有効です。承認前にサーバーが再起動した場合も失効します。表示されないときは、もう一度招待してもらいましょう。</aside></section>
-<section id="own"><small>個人島</small><h2>自分の島を作って友達を呼ぶ</h2>
+<section id="own"><small>個人島</small><h2>ひとりで遊ぶ、友達を呼ぶ</h2>
+<p>友達に招待された人は、自分の島を作らずに参加できます。</p><a class="next" href="#invite">届いた招待から友達の島に行く →</a>
+<h3>自分の島を作るには</h3>
 <ol><li><code>/my</code> を開き、ドアの<strong>「個人島を作る」</strong>を選びます。無料で1人1島まで作れます。</li><li>チャットに完成のお知らせが出たら、もう一度 <code>/my</code> を開いて<strong>「自分の島」</strong>を選びます。</li></ol><p>次回からは <code>/my home</code> で直接戻れます。</p>
 <p><a class="next" href="#first">島に着いたら、最初にやること →</a></p>
 <h3>友達を呼ぶには</h3><p>友達がログインしている間に <code>/my</code> を開き、顔の「友達を招待」から相手の名前を選びます。友達には<a href="#invite">招待の受け方</a>を送ってください。</p>
