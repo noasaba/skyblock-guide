@@ -174,3 +174,22 @@ function showChannel(n){
 for(const [index,button] of [...phases.children].entries())button.onclick=()=>showChannel(index);
 phases.hidden=false;
 showChannel(0);
+
+// Each guide page can be opened directly from chat or the browser's back button.
+const pages=Array.from(document.querySelectorAll('main > section'));
+for(const page of pages.slice(1)){
+  const back=document.createElement('a');
+  back.href='#start';
+  back.className='back';
+  back.textContent='← 遊び方の目次';
+  page.prepend(back);
+}
+function openPage(){
+  const target=document.getElementById(location.hash.slice(1));
+  const active=target?.closest('main > section') || pages[0];
+  for(const page of pages)page.hidden=page!==active;
+  document.title=active.querySelector('h1,h2').textContent+'｜NOASABA SkyBlock';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',openPage);
+openPage();
