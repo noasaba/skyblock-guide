@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102e32">
 <title>空島の遊び方｜NOASABA SkyBlock</title>
-<meta name="description" content="NOASABAの空島ガイド。共有島①〜⑩への行き方、個人島の作成、友達の招待と承認、持ち物と復旧キットの使い方。">
-<link rel="stylesheet" href="style.css?v=20261213c">
-<script defer src="guide.js?v=20261213c"></script>
+<meta name="description" content="NOASABAのスカイブロック入門。木の育て方、丸石製造機の作り方、共有島①〜⑩への行き方、個人島の作成、友達の招待と承認、持ち物と復旧キットの使い方。">
+<link rel="stylesheet" href="style.css?v=20261213e">
+<script defer src="guide.js?v=20261213e"></script>
 </head>
 <body>
 <header><a href="#top" class="brand"><i></i>NOASABA <span>SkyBlock</span></a><a href="#commands">コマンド一覧 ↓</a></header>
 <main id="top">
 <section class="hero">
-<div><small>JAVA &amp; BEDROCK　 /　 プレイヤーガイド</small>
-<h1>空島で遊ぼう。</h1>
-<p>いつもの建築と荷物は<strong>共有島①</strong>にあります。<br>友達と遊ぶなら、同じ番号を選んで合流しよう。</p>
-<a class="go" href="#invite">招待された人はこちら →</a></div>
+<div><small>NOASABA SkyBlock</small>
+<h1>空島の歩き方</h1>
+<p>スカイブロックは、空に浮かぶ小さな島で暮らすサバイバルです。最初の目標は、木から落ちた苗木を拾えるくらい、島の床を広げること。</p>
+<a class="go" href="#start">初めて遊ぶ</a> <a class="friend" href="#invite">招待を受ける</a></div>
 <svg viewBox="0 0 104 74" shape-rendering="crispEdges" role="img" aria-label="雲の上に浮かぶ木の生えた空島">
 <defs><g id="island"><path fill="#9b6140" d="M0 0h52v12h-5v5h-7v5h-9v6h-9v-5H10v-7H4v-6H0z"/><path fill="#694134" d="M0 7h8v4h8v6h9v6h6v5h-9v-5H10v-7H4v-6H0zM37 13h7v4h-7zM29 9h4v4h-4z"/><path fill="#449856" d="M0 0h52v6H42v3h-5V6H22v4h-5V6H9v3H5V6H0z"/><path fill="#aee56e" d="M0 0h52v3H0z"/></g></defs>
 <path fill="#f8d478" d="M72 8h15v15H72z"/><path fill="#d5fbf0" d="M3 16h6v-4h10v4h6v3H3zM61 29h6v-4h13v4h9v3H61zM2 60h6v-3h8v3h6v2H2z"/>
@@ -26,12 +26,21 @@
 <path fill="#41bbd5" d="M52 40h7v26h-3v7h-4z"/><path fill="#a1eeee" d="M52 40h2v25h-2z"/><path fill="#e7ae50" d="M39 33h10v7H39z"/><path fill="#553e32" d="M39 35h10v1H39z"/><path fill="#fff2bc" d="M43 35h2v2h-2z"/>
 </svg>
 </section>
-<nav aria-label="目次"><a href="#start">島を選ぶ</a><a href="#invite">招待を受ける</a><a href="#own">島を作る</a><a href="#help">困ったとき</a></nav>
-<section id="start"><small>01　 /　 共通ロビー</small><h2>最初に、行きたい島を選ぼう</h2>
-<p>ログインすると毎回ロビーに到着します。光の門に入るか、専用の棒「空島メニュー」を使ってください。Java版は右クリック、統合版はタップ。棒を持ってしゃがむ方法もあります。</p>
+<nav aria-label="目次"><a href="#start">島の選び方</a><a href="#first">木を切る</a><a href="#stone">丸石の作り方</a><a href="#own">友達を呼ぶ</a><a href="#rescue">資源の復旧</a><a href="#help">困ったとき</a></nav>
+<section id="start"><small>参加方法</small><h2>どの島で遊ぶ？</h2>
+<details><summary>サーバーの追加方法と接続先</summary>
+<p>Java版は「マルチプレイ」から「サーバーを追加」を選び、アドレスに <code>noasaba.com</code> と入力します。サーバー名は「NOASABA」で登録しておくと次回も見つけやすくなります。</p>
+<p>統合版で「サーバーを追加」が使える場合は、アドレスに <code>noasaba.com</code>、ポートに <code>19132</code> を入力します。現在、外部からの接続確認が取れていません。接続できない場合は運営にお知らせください。</p></details>
+<p>ログインすると共通ロビーに出ます。光の門をくぐるか、チャットに <code>/my</code> と入力して、島を選ぶ画面を開きます。</p>
+<dl class="routes">
+<dt>みんなの建築に加わりたい</dt><dd>草ブロックの<strong>空島 1</strong>が以前からある島です。共有島は全部で10か所。友達と「今日は3番ね」と決めて、同じ番号を選べば合流できます。招待は要りません。人の建物を改築したり、チェストから物を借りたりするときは、ひと声かけてください。</dd>
+<dt>木が1本あるところから始めたい</dt><dd>ドアの<strong>「個人島を作る」</strong>を押します。完成のメッセージが出たら、もう一度 <code>/my</code> を開き、同じドアの「自分の島」を選びます。あとから友達も呼べます。</dd>
+<dt>友達が招待を送ってくれた</dt><dd>5段目の本から<a href="#invite">招待を承認</a>します。自分の島を作る必要はありません。</dd></dl>
+<aside>島を移ると持ち物も切り替わります。前に遊んだときの道具が見当たらなければ、まず同じ番号の島に戻ってみてください。</aside>
+<p><a href="#first">島に着いたら、最初の木を切る ↓</a></p>
 <div class="board" id="preview">
-<div class="demo-title"><b><img src="items/stick.png" alt="">棒のメニューを試そう</b><small>操作見本</small></div>
-<p>アイコンを押すと次の操作がわかります。名前と人数は例です。ゲームには反映されません。</p>
+<div class="demo-title"><b><img src="items/stick.png" alt="">棒で開くメニュー</b><small>操作見本</small></div>
+<p>ここで押しても、ゲーム内で島を作ったり招待を送ったりすることはありません。人数と名前は例です。</p>
 <div class="jump" hidden><button data-view="portal">ロビー</button><button data-view="island">島の中</button><button data-view="inbox">届いた招待</button><button data-view="reset">最初から</button></div>
 <div class="scene" hidden>
 <div class="window"><div class="caption" tabindex="-1"></div><div class="grid"></div></div>
@@ -40,33 +49,58 @@
 <p id="step" role="status"></p>
 <noscript><p>2段目は①〜⑤、3段目は⑥〜⑩。5段目は左から、自分の島、参加中の個人島、届いた招待、友達を招待です。</p></noscript>
 </div>
-<p><strong>①は以前からある島</strong>、②〜⑩は新しく追加した共有島です。招待は不要です。建物やチェストは仲間と共有するので、誰かのものを使うときはひと声かけましょう。</p>
-<aside>島にいるときは棒のメニューでドアの「個人島と招待」を選びます。<code>/my</code> でも島の選択画面を直接開けます。</aside>
+<p>ゲームでは専用の棒「空島メニュー」を持って、Java版は右クリック、統合版はタップ。棒を持ったまましゃがんでも開きます。島にいるときはドアの「個人島と招待」から島を選び直せます。</p>
 </section>
-<section id="invite"><small>02　 /　 友達の島へ</small><h2>招待が届いたら</h2>
+<section id="first"><small>新しい島での初日</small><h2>木を切ったら、次の苗木を植える</h2>
+<p>共有島にすでに畑や丸石製造機があれば、作った人に使い方を聞いてみてください。ここからは、まだ誰も手をつけていない島での話です。</p>
+<div class="kit"><span><img src="items/oak_log.png" alt="">原木</span>→<span><img src="items/crafting_table.png" alt="">作業台</span>→<span><img src="items/wooden_pickaxe.png" alt="">木のツルハシ</span></div>
+<ol><li><b>チェストを開く。</b> 苗木、氷2個、溶岩入りバケツ、丸石5個などが入っています。氷と溶岩は使う直前までしまっておきます。</li>
+<li><b>幹を下から素手で壊す。</b> 上に残った原木も取り切ると、葉が少しずつ消えます。落ちた苗木を拾って、土か草ブロックに植えます。拾えなければチェストの苗木を使えます。</li>
+<li><b>原木3個を板材12枚にする。</b> 持ち物のクラフト欄で板材4枚を正方形に並べて作業台を作り、地面に置きます。板材2枚を縦に並べると棒が4本できます。</li>
+<li><b>木のツルハシを作る。</b> 作業台の上の列に板材を3枚。真ん中とその下に棒を1本ずつ置きます。レシピ本から「木のツルハシ」を選んでも作れます。</li></ol>
+<aside>チェストの丸石を3個使えば、いきなり石のツルハシも作れます。上の列の板材を丸石に替えてください。</aside>
+</section>
+<section id="stone"><small>丸石製造機</small><h2>何度でも掘れる丸石を作る</h2>
+<p>溶岩が水の横へ流れ込むと、そこに丸石ができます。コツは<strong>水だけを一段下に落とす</strong>こと。水が溶岩の源まで届くと黒曜石になってしまいます。</p>
+<p>木やチェストから離れた、土や石の厚みが3ブロック以上ある場所を選びます。島の端で底を抜かないよう、横から厚みを確かめてください。</p>
+<div class="lesson"><b>横から見た断面図</b><p>左右と手前・奥には壁を残します。1マスが1ブロックです。</p>
+<div class="cut"></div>
+<div class="phases" hidden><button>① 掘る</button><button>② 水</button><button>③ 溶岩</button><button>④ 採掘</button></div>
+<p id="hint" role="status"></p></div>
+<ol><li><b>横一列に4マス掘る。</b> 幅は1マス、深さも1マスです。左から2マス目だけ、もう1段掘り下げます。</li>
+<li><b><img src="items/ice.png" alt="" width="22" height="22" style="vertical-align:middle;image-rendering:pixelated"> 左端に氷を置き、素手で壊す。</b> 氷のすぐ下に土や石があれば水になります。水入りバケツを使っても構いません。水が2マス目に落ち、右の2マスが乾いていることを確認します。</li>
+<li><b>右端に溶岩を流す。</b> 左から3マス目に丸石ができるまで待ちます。空になったバケツは取っておきます。</li>
+<li><b>手前の壁の上に立ち、丸石だけを掘る。</b> 丸石の真上に立つと、足元を掘り抜いてしまいます。数秒待って同じ場所に丸石ができれば成功です。</li></ol>
+<details><summary>水が右端まで流れる、黒曜石ができた</summary><p>水が右端まで届く間は溶岩を置かず、左から2マス目の底をもう一段掘ります。黒曜石で溝がふさがったら、別の場所に作り直せます。溶岩がなくなったら<a href="#rescue">復旧キット</a>を使ってください。</p></details>
+<h3>丸石がたまったら</h3>
+<p>まずは木の周りに床を広げてみてください。苗木が島の外へ落ちにくくなります。しゃがんだまま足元のブロックの側面に丸石を置くと、端から少しずつ広げられます。</p>
+<p>次はチェストのビートルートの種で畑を作れます。板材2枚と棒2本で木のクワを作り、水のそばの土を耕して種を植えます。畑と植林場を分けて作れば、友達と作業を分担できます。</p>
+</section>
+<section id="invite"><small>友達の島へ</small><h2>招待が届いたら</h2>
 <figure><img src="invite.png" width="936" height="384" loading="lazy" alt="選択画面の5段目、左から6枠目の本が「届いた招待」"><figcaption>操作見本　｜　5段目の本 → 島主の名前で承認</figcaption></figure>
-<ol><li>棒で島の選択画面を開き、下段の本<strong>「届いた招待」</strong>を選びます。</li><li>招待してくれた島主の名前を選びます。選ぶと招待を承認し、その島に移動します。</li><li>次回からは地図の<strong>「参加中の個人島」</strong>で島主を選ぶだけ。島主がオフラインでも遊べます。</li></ol>
-<p>例えば、島主の名前が <b>Alex</b> なら、チャットでも移動できます。Alex の部分を実際のゲーム内の名前に置き換えてください。</p>
+<ol><li>棒で島の選択画面を開き、5段目の本<strong>「届いた招待」</strong>を選びます。</li><li>招待してくれた島主の名前を選ぶと、その島に移動します。</li><li>次回からは地図の<strong>「参加中の個人島」</strong>で島主を選ぶだけ。島主がオフラインでも遊べます。</li></ol>
+<p>チャットで承認する場合は、Alex を招待してくれた人のゲーム内の名前に替えます。</p>
 <div class="cmd"><span>初めての承認</span><code>/my accept Alex</code></div>
 <div class="cmd"><span>承認済みの島へ</span><code>/my visit Alex</code></div>
 <aside>招待は<strong>10分間</strong>有効です。承認前にサーバーが再起動した場合も失効します。表示されないときは、もう一度招待してもらいましょう。</aside></section>
-<section id="own"><small>03　 /　 個人島</small><h2>自分の島を作って友達を呼ぶ</h2>
+<section id="own"><small>個人島</small><h2>自分の島を作って友達を呼ぶ</h2>
 <ol><li>島の選択画面でドアの<strong>「個人島を作る」</strong>を選びます。無料で1人1島まで作れます。</li><li>チャットに完成のお知らせが出たら、もう一度メニューを開いて<strong>「自分の島」</strong>を選びます。</li><li>友達がログインしている間に<strong>「友達を招待」</strong>を開き、相手の名前を選びます。相手が承認すれば合流できます。</li></ol>
-<p>例として、あなたが Alex で、友達の Steve を招待する場合です。</p>
+<p>Alex が Steve を呼ぶときは、次のように入力します。</p>
 <div class="cmd"><span>Alex が送信</span><code>/my invite Steve</code></div>
 <div class="cmd"><span>Steve が承認</span><code>/my accept Alex</code></div>
 </section>
-<section id="help"><small>04　 /　 よくある質問</small><h2>困ったときは</h2>
+<section id="rescue"><small>復旧キット</small><h2>苗木や水、溶岩を失ったら</h2><p>参加中の島の地上で持ち物を4枠空け、棒のチェスト「復旧キットを受け取る」を選ぶか、<code>/rescue</code> を入力します。島全体で10分に1回、次の4種類を受け取れます。</p><div class="kit"><span><img src="items/oak_sapling.png" alt="">苗木 ×1</span><span><img src="items/Dirt.png" alt="">土 ×2</span><span><img src="items/water_bucket.png" alt="">水入りバケツ ×1</span><span><img src="items/lava_bucket.png" alt="">溶岩入りバケツ ×1</span></div><figure><img src="rescue.png" width="936" height="384" loading="lazy" alt="島のメニューで左から3枠目のチェストを選ぶ"><figcaption>操作見本　｜　島で棒を使い、左から3つ目のチェストを選択</figcaption></figure><p>残り時間が表示されたら、この島で前回受け取ってから10分たっていません。先に島のチェストを確認してみてください。</p></section>
+<section id="help"><small>よくある質問</small><h2>困ったときは</h2>
 <details open><summary>持ち物が消えた？</summary><p>所持品・防具・オフハンド・エンダーチェスト・経験値は島ごとに保存されます。ロビーや初めての島で手ぶらでも、元の島を選ぶと戻ります。移行前の荷物は①です。</p></details>
-<details><summary>なぜ素手でも速く掘れるの？</summary><p>全ワールドで「採掘速度上昇 I」と速度補正を合わせて、通常の<strong>4倍</strong>に設定しています。素手でも剣でも有効です。鉱石などをアイテムとして回収するには、適した道具が必要です。</p></details>
+<details><summary>なぜ素手でも速く掘れるの？</summary><p>このサーバーの採掘速度は、どのワールドでも通常の<strong>4倍</strong>です。素手でも剣でも有効です。鉱石などをアイテムとして回収するには、適した道具が必要です。</p></details>
 <details><summary>作物の育ち方は？</summary><p>全ワールドのランダムティックを通常の3から9に増やしています。育つ速さは作物の種類や光、水などの条件でも変わります。</p></details>
 <details><summary>棒がない、メニューが開かない</summary><p>持ち物を1枠空けて <code>/stick</code> を入力します。普通の棒では開けません。島選択は <code>/my</code>、現在地のメニューは <code>/menu</code> で開けます。</p></details>
-<details><summary>木や水、溶岩を失った</summary><p>参加中の島の地上で持ち物を4枠空け、棒のチェスト「復旧キットを受け取る」を選ぶか、<code>/rescue</code> を入力します。島全体で10分に1回、次の4種類を受け取れます。</p><div class="kit"><span><img src="items/oak_sapling.png" alt="">苗木 ×1</span><span><img src="items/Dirt.png" alt="">土 ×2</span><span><img src="items/water_bucket.png" alt="">水入りバケツ ×1</span><span><img src="items/lava_bucket.png" alt="">溶岩入りバケツ ×1</span></div><figure><img src="rescue.png" width="936" height="384" loading="lazy" alt="島のメニューで左から3枠目のチェストを選ぶ"><figcaption>操作見本　｜　島で棒を使い、左から3つ目のチェストを選択</figcaption></figure></details>
+
 <details><summary>ホームとロビーの違いは？</summary><p><code>/spawn</code> は共通ロビー、<code>/home</code> は今いる島のホーム、<code>/my home</code> は自分で作った個人島です。ロビーで <code>/home</code> を使うと島の選択画面が開きます。</p></details>
 <details><summary>移動できない、着地点が危ないと表示される</summary><p>乗り物から降り、カーソルでつかんだアイテムをしまって再試行します。自分の個人島なら <code>/my home</code>、共有島なら <code>/my</code> で元の番号を選びます。ホームが塞がっているときは、同じ島の近くの足場を探します。足場が見つからなければ、ホームの少し上に十分な空きがある場合に限り、3×3の土の足場を作って移動します。建物やチェストはそのままです。戻れない場合は、島番号か島主名・時刻・表示されたメッセージを運営に伝えてください。</p></details>
 <details><summary>島から落ちたらどうなる？</summary><p>奈落で死亡した場合は持ち物と経験値を保護する設定です。地面にぶつかる落下死や、溶岩などによる通常の死亡は対象外です。</p></details>
 </section>
-<section id="commands"><small>05　 /　 早見表</small><h2>コマンド一覧</h2>
+<section id="commands"><small>早見表</small><h2>コマンド一覧</h2>
 <p>コピー後、<b>名前</b>や<b>島主名</b>をゲーム内の名前に書き換えて、チャットから送信してください。</p>
 <div class="cmd"><span>島の選択画面を開く</span><code>/my</code></div>
 <div class="cmd"><span>現在地のメニューを開く</span><code>/menu</code></div>
@@ -84,7 +118,7 @@
 <div class="cmd"><span>自分の島からメンバーを外す</span><code>/my kick 名前</code></div>
 <div class="cmd"><span>今いる友達の島から脱退する</span><code>/my leave</code></div><p id="notice" role="status"></p>
 </section>
-<p class="credits">このガイドは非公式です。Mojang または Microsoft の承認・提携を受けていません。<br>アイテム画像 © Mojang AB　出典　<a href="https://mcasset.cloud/26.2/assets/minecraft/textures/">Java版 26.2（MC Assets）</a>・<a href="https://minecraft.wiki/w/Category:Inventory_icons">Minecraft Wiki</a>。メニューは練習用に再現しています。</p>
+<p class="credits">このガイドは非公式です。Mojang または Microsoft の承認・提携を受けていません。<br><a href="https://minecraft.wiki/w/Ice">氷が水になる条件（Minecraft Wiki）</a><br>アイテム画像 © Mojang AB　出典　<a href="https://mcasset.cloud/26.2/assets/minecraft/textures/">Java版 26.2（MC Assets）</a>・<a href="https://minecraft.wiki/w/Category:Inventory_icons">Minecraft Wiki</a>。メニューは練習用に再現しています。</p>
 </main>
-<footer>NOASABA SkyBlock　·　ガイド 2.0.2 <a href="#top">先頭へ ↑</a></footer>
+<footer>NOASABA SkyBlock　·　プレイヤーガイド <a href="#top">先頭へ ↑</a></footer>
 </body></html>

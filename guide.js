@@ -41,11 +41,11 @@ function render(view,message,focus=true){
   }
   let title,initial;
   const portal=()=>render('portal');
-  const enter=name=>render('island',name+' に合流！ 島で棒を使うとこのメニューが開きます。チェストで復旧キットを確認してみましょう。');
+  const enter=name=>render('island',name+'に着きました。島で棒を使うとこの画面が開きます。復旧キットは左から3つ目のチェストです。');
   if(view==='portal'){
     title='空島を選ぶ ｜ 同じ番号で合流';
     initial=11;
-    message??='草ブロックは①、苗木の数字は②〜⑩です。招待が届いた人は5段目の本を押してみましょう。';
+    message??='草ブロックは①、苗木の数字は②〜⑩です。招待が届いた人は5段目の本を押してください。';
     [11,12,13,14,15,20,21,22,23,24].forEach((slot,index)=>{
       const number=index+1;
       add(slot,index?'sapling':'grass','空島 '+number+(index?'':' ｜ いつもの島'),
@@ -65,7 +65,7 @@ function render(view,message,focus=true){
     message??='棒で開く島のメニューです。チェストは資源の復旧、ドアは島の選択、コンパスはロビーに戻るときに使います。';
     const explain=text=>()=>{step.textContent=text;};
     add(0,'grass','みんなの島へ','仲間と同じ島のホームに移動',explain('今いる島のホームに移動します。チャットなら /home です。'));
-    add(2,'chest','復旧キットを受け取る','苗木・土・水・溶岩 ｜ 島全体で10分に1回',explain('持ち物は4枠空けましょう。苗木1本、土2個、水と溶岩のバケツ各1個を受け取れます。次の受け取りまで島全体で10分です。'));
+    add(2,'chest','復旧キットを受け取る','苗木・土・水・溶岩 ｜ 島全体で10分に1回',explain('持ち物を4枠空けてください。苗木1本、土2個、水と溶岩のバケツ各1個を受け取れます。次の受け取りまで島全体で10分です。'));
     add(4,'head','島の仲間','チームを確認する',explain('ゲームで選ぶと、今いる島のチームを確認できます。'));
     add(6,'settings','島の設定','訪問者やブロックの保護を確認',explain('ゲームで選ぶと、島の保護設定を確認できます。'));
     add(7,'door','個人島と招待','島を選ぶ・友達を招待する',portal);
@@ -79,10 +79,10 @@ function render(view,message,focus=true){
         add(0,'head','Alex','承認して参加する',()=>{accepted=true;enter('Alex さんの島');});
       }
     }else if(view==='joined'){
-      message=accepted?'島主の顔を押してもう一度参加しましょう。':'まだ参加中の島がありません。矢印で戻って本を選び、招待を承認しましょう。';
+      message=accepted?'島主の顔を押すと、前に参加した島に戻れます。':'まだ参加中の島がありません。矢印で戻って本を選び、招待を承認してください。';
       if(accepted)add(0,'head','Alex','移動する',()=>enter('Alex さんの島'));
     }else{
-      message='オンラインの相手を選びます。自分の島をまだ作っていない場合は、先にドアを選びましょう。';
+      message='オンラインの相手を選びます。自分の島をまだ作っていない場合は、先にドアから作れます。';
       add(0,'head','Steve','10分間有効の招待を送る',()=>render('portal',created?'Steve さんへの招待を練習しました。相手は10分以内に「届いた招待」から承認します。':'まず5段目のドアから個人島を作ってください。'));
     }
     add(49,'arrow','戻る','空島を選ぶ',portal);
@@ -127,3 +127,50 @@ for(const button of board.querySelectorAll('.jump button')){
 render('portal',null,false);
 board.querySelector('.scene').hidden=false;
 board.querySelector('.jump').hidden=false;
+
+// Cross section through the four-block channel, including the two side walls.
+const channel=document.querySelector('.cut');
+const phases=document.querySelector('.phases');
+const hints=[
+  '左から2マス目だけ深く掘ります。穴の下に床を残してください。',
+  '左端に水を入れます。右の2マスが乾いていれば、溶岩を置けます。',
+  '右端に溶岩を置くと、水と溶岩の間に丸石ができます。',
+  'ツルハシで丸石を掘ってみてください。'
+];
+function showChannel(n){
+  const rows=['#    #','## ###','######'];
+  if(n>=1){rows[0]='#ww  #';rows[1]='##w###';}
+  if(n>=2)rows[0]='#wwcl#';
+  const blocks={'#':['wall',''],' ':['gap',''],w:['water','水'],c:['stone','丸石'],l:['lava','溶岩']};
+  channel.replaceChildren();
+  document.querySelector('#hint').textContent=hints[n];
+  for(const [index,button] of [...phases.children].entries())button.setAttribute('aria-pressed',String(n===index));
+  for(const [index,key] of [...rows.join('')].entries()){
+    const tile=document.createElement(n===3 && key==='c'?'button':'span');
+    const [name,label]=blocks[key];
+    tile.className=name;
+    tile.textContent=label;
+    if(n===0 && index>0 && index<5)tile.textContent=index;
+    if(n===3 && key==='c'){
+      tile.setAttribute('aria-label','丸石を掘る');
+      tile.innerHTML='<img alt="" src="items/wooden_pickaxe.png">';
+      tile.onclick=()=>{
+        tile.disabled=true;
+        tile.className='gap';
+        tile.textContent='';
+        document.querySelector('#hint').textContent='溶岩が流れてくるまで待ちます。';
+        setTimeout(()=>{
+          if(!tile.isConnected)return;
+          tile.className='stone';
+          tile.textContent='丸石';
+          tile.disabled=false;
+          document.querySelector('#hint').textContent='同じ場所にまた丸石ができました。続けて掘れます。';
+        },1800);
+      };
+    }
+    channel.append(tile);
+  }
+}
+for(const [index,button] of [...phases.children].entries())button.onclick=()=>showChannel(index);
+phases.hidden=false;
+showChannel(0);
