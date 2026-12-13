@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#102e32">
 <title>空島の遊び方｜NOASABA SkyBlock</title>
 <meta name="description" content="NOASABAの空島ガイド。共有島①〜⑩への行き方、個人島の作成、友達の招待と承認、持ち物と復旧キットの使い方。">
-<link rel="stylesheet" href="style.css">
-<script defer src="guide.js"></script>
+<link rel="stylesheet" href="style.css?v=20261213b">
+<script defer src="guide.js?v=20261213b"></script>
 </head>
 <body>
 <header><a href="#top" class="brand"><i></i>NOASABA <span>SkyBlock</span></a><a href="#commands">コマンド一覧 ↓</a></header>
@@ -29,13 +29,22 @@
 <nav aria-label="目次"><a href="#start">島を選ぶ</a><a href="#invite">招待を受ける</a><a href="#own">島を作る</a><a href="#help">困ったとき</a></nav>
 <section id="start"><small>01　 /　 共通ロビー</small><h2>最初に、行きたい島を選ぼう</h2>
 <p>ログインすると毎回ロビーに到着します。光の門に入るか、専用の棒「空島メニュー」を使ってください。Java版は右クリック、統合版はタップ。棒を持ってしゃがむ方法もあります。</p>
-<div class="board"><b>空島を選ぶ ｜ 同じ番号で合流</b><div class="slots" aria-label="ゲーム内の島の並び"><span>①</span><span>②</span><span>③</span><span>④</span><span>⑤</span><span>⑥</span><span>⑦</span><span>⑧</span><span>⑨</span><span>⑩</span></div>
-<div class="legend"><span>自分の島</span><span>参加中の<br>個人島</span><span>届いた招待</span><span>友達を招待</span></div>
-<small>ゲーム内の配置図です。操作はゲーム画面で行います。</small></div>
+<div class="board" id="preview">
+<div class="demo-title"><b>棒のメニューを試そう</b><small>操作見本</small></div>
+<p>アイコンを押すと次の操作がわかります。名前と人数は例です。ゲームには反映されません。</p>
+<div class="jump" hidden><button data-view="portal">ロビー</button><button data-view="island">島の中</button><button data-view="inbox">届いた招待</button><button data-view="reset">最初から</button></div>
+<div class="scene" hidden>
+<div class="window"><div class="caption" tabindex="-1"></div><div class="grid"></div></div>
+<div class="tip"><b></b><span></span></div>
+</div>
+<p id="step" role="status"></p>
+<noscript><p>2段目は①〜⑤、3段目は⑥〜⑩。5段目は左から、自分の島、参加中の個人島、届いた招待、友達を招待です。</p></noscript>
+</div>
 <p><strong>①は以前からある島</strong>、②〜⑩は新しく追加した共有島です。招待は不要です。建物やチェストは仲間と共有するので、誰かのものを使うときはひと声かけましょう。</p>
 <aside>島にいるときは棒のメニューでドアの「個人島と招待」を選びます。<code>/my</code> でも島の選択画面を直接開けます。</aside>
 </section>
 <section id="invite"><small>02　 /　 友達の島へ</small><h2>招待が届いたら</h2>
+<figure><img src="invite.png" width="936" height="384" loading="lazy" alt="選択画面の5段目、左から6枠目の本が「届いた招待」"><figcaption>操作見本　｜　5段目の本 → 島主の名前で承認</figcaption></figure>
 <ol><li>棒で島の選択画面を開き、下段の本<strong>「届いた招待」</strong>を選びます。</li><li>招待してくれた島主の名前を選びます。選ぶと招待を承認し、その島に移動します。</li><li>次回からは地図の<strong>「参加中の個人島」</strong>で島主を選ぶだけ。島主がオフラインでも遊べます。</li></ol>
 <p>例えば、島主の名前が <b>Alex</b> なら、チャットでも移動できます。Alex の部分を実際のゲーム内の名前に置き換えてください。</p>
 <div class="cmd"><span>初めての承認</span><code>/my accept Alex</code></div>
@@ -49,12 +58,12 @@
 </section>
 <section id="help"><small>04　 /　 よくある質問</small><h2>困ったときは</h2>
 <details open><summary>持ち物が消えた？</summary><p>所持品・防具・オフハンド・エンダーチェスト・経験値は島ごとに保存されます。ロビーや初めての島で手ぶらでも、元の島を選ぶと戻ります。移行前の荷物は①です。</p></details>
-<details><summary>なぜ素手でも速く掘れるの？</summary><p>全ワールドで「採掘速度上昇 I」と速度補正を合わせて、通常の<strong>6.5倍</strong>に設定しています。素手でも剣でも有効です。鉱石などをアイテムとして回収するには、適した道具が必要です。</p></details>
+<details><summary>なぜ素手でも速く掘れるの？</summary><p>全ワールドで「採掘速度上昇 I」と速度補正を合わせて、通常の<strong>1.5倍</strong>に設定しています。素手でも剣でも有効です。鉱石などをアイテムとして回収するには、適した道具が必要です。</p></details>
 <details><summary>作物の育ち方は？</summary><p>全ワールドのランダムティックを通常の3から9に増やしています。育つ速さは作物の種類や光、水などの条件でも変わります。</p></details>
 <details><summary>棒がない、メニューが開かない</summary><p>持ち物を1枠空けて <code>/stick</code> を入力します。普通の棒では開けません。島選択は <code>/my</code>、現在地のメニューは <code>/menu</code> で開けます。</p></details>
-<details><summary>木や水、溶岩を失った</summary><p>参加中の島の地上で持ち物を4枠空け、棒のチェスト「復旧キットを受け取る」を選ぶか、<code>/rescue</code> を入力します。オークの苗木1本、土2個、水入りバケツと溶岩入りバケツを各1個受け取れます。島全体で10分に1回です。</p></details>
+<details><summary>木や水、溶岩を失った</summary><p>参加中の島の地上で持ち物を4枠空け、棒のチェスト「復旧キットを受け取る」を選ぶか、<code>/rescue</code> を入力します。オークの苗木1本、土2個、水入りバケツと溶岩入りバケツを各1個受け取れます。島全体で10分に1回です。</p><figure><img src="rescue.png" width="936" height="384" loading="lazy" alt="島のメニューで左から3枠目のチェストを選ぶ"><figcaption>操作見本　｜　島で棒を使い、左から3つ目のチェストを選択</figcaption></figure></details>
 <details><summary>ホームとロビーの違いは？</summary><p><code>/spawn</code> は共通ロビー、<code>/home</code> は今いる島のホーム、<code>/my home</code> は自分で作った個人島です。ロビーで <code>/home</code> を使うと島の選択画面が開きます。</p></details>
-<details><summary>移動できない、着地点が危ないと表示される</summary><p>乗り物から降り、カーソルでつかんだアイテムをしまって再試行します。着地点に問題があるときは島主に足場と頭上の空間を確認してもらいましょう。荷物の保護に関するエラーは、島番号・時刻・メッセージを運営に伝えてください。</p></details>
+<details><summary>移動できない、着地点が危ないと表示される</summary><p>乗り物から降り、カーソルでつかんだアイテムをしまって再試行します。自分の個人島なら <code>/my home</code>、共有島なら <code>/my</code> で元の番号を選びます。ホームが塞がっているときは、同じ島の近くの足場を探します。足場が見つからなければ、ホームの少し上に十分な空きがある場合に限り、3×3の土の足場を作って移動します。建物やチェストはそのままです。戻れない場合は、島番号か島主名・時刻・表示されたメッセージを運営に伝えてください。</p></details>
 <details><summary>島から落ちたらどうなる？</summary><p>奈落で死亡した場合は持ち物と経験値を保護する設定です。地面にぶつかる落下死や、溶岩などによる通常の死亡は対象外です。</p></details>
 </section>
 <section id="commands"><small>05　 /　 早見表</small><h2>コマンド一覧</h2>
@@ -76,5 +85,5 @@
 <div class="cmd"><span>今いる友達の島から脱退する</span><code>/my leave</code></div><p id="notice" role="status"></p>
 </section>
 </main>
-<footer>NOASABA SkyBlock　·　ガイド 2.0.0 <a href="#top">先頭へ ↑</a></footer>
+<footer>NOASABA SkyBlock　·　ガイド 2.0.2 <a href="#top">先頭へ ↑</a></footer>
 </body></html>
