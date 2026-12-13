@@ -19,75 +19,14 @@ for (const row of document.querySelectorAll('.cmd')) {
   row.append(button);
 }
 
-// Original 16 × 16 illustrations for the menu rehearsal.
-const pixels={
-  grass:[
-    ['563426','M1 5h14v8h-2v1h-3v1H6v-1H3v-1H1z'],
-    ['ad734c','M1 6h7v8H6v-1H3v-1H1z'],
-    ['79442f','M2 9h2v2H2zM6 11h1v2H6zM10 10h2v2h-2z'],
-    ['d8a279','M4 10h1v1H4zM6 9h1v1H6z'],
-    ['367333','M1 4h14v4h-2v1h-2v2h-1V9H6v1H5V8H1z'],
-    ['60a940','M1 4h7v4H6v1H5V7H1z'],
-    ['94d25a','M1 4h2V3h3V2h4v1h3v1h2v1h-3v1H9v1H7V6H4V5H1z'],
-    ['c6ed78','M4 4h2v1H4zM9 3h1v1H9zM8 5h2v1H8z']
-  ],
-  sapling:[
-    ['513122','M7 4h2v5h2V7h1v3h-2v1H9v4H7v-4H5V9H3V8h3v2h1z'],
-    ['b78647','M7 11h1v3H7z'],
-    ['254922','M5 3h1V1h4v2h1v3H9v2H7V6H5zM1 6h4v1h1v3H2V9H1zM10 6h2V5h3v3h-1v1h-4zM3 11h4v2H3zM9 10h4v2H9z'],
-    ['5c962a','M5 3h2V1h3v3H9v2H7V5H5zM1 6h3v1h1v2H2V8H1zM11 6h1V5h3v2h-2v1h-2zM3 11h3v1H3zM10 10h2v1h-2z'],
-    ['adde52','M7 2h2v1H7zM2 6h1v2H2zM12 5h2v1h-2zM6 4h1v1H6z']
-  ],
-  door:[
-    ['4b301a','M3 1h10v14H3z'],['d5a65b','M4 2h8v12H4z'],
-    ['966233','M4 13h7V2h1v12H4zM5 9h5v3H5z'],
-    ['4b301a','M5 3h2v2H5zM8 3h2v2H8zM5 6h2v2H5zM8 6h2v2H8zM10 8h2v2h-2z'],
-    ['ffe08a','M4 2h7v1H4zM5 12h5v1H5zM10 8h1v1h-1z']
-  ],
-  map:[
-    ['5d472c','M1 3h4V2h2v1h4V2h4v11h-4v1H7v-1H5v1H1z'],
-    ['efd392','M2 4h3V3h1v1h5V3h3v9h-4v1H8v-1H5v1H2z'],
-    ['fff6d5','M2 4h2v8H2zM11 4h2v8h-2z'],['bea36b','M6 4h1v8H6zM10 4h1v8h-1z'],
-    ['779c67','M3 6h3V5h2v2H6v2H3zM9 9h3v2H9z'],['659dbd','M5 10h2V8h2v3H5z'],
-    ['cf3729','M10 5h1v1h1V5h1v1h-1v1h1v1h-1V7h-1v1h-1V7h1V6h-1z']
-  ],
-  book:[
-    ['371e1b','M1 3h2V2h9v1h1v11H2v-1H1z'],['942b23','M2 3h9v7H3v1H2z'],
-    ['d44935','M3 3h1v7H3zM4 3h7v1H4z'],['ffe89f','M2 4h2v1H2zM2 8h2v1H2zM3 11h9v2H3z'],
-    ['656983','M5 10h1V8h1V6h1V4h2V2h2V1h3v4h-1v2h-2v2H9v1H7v1H5z'],
-    ['d7e9f0','M7 8h1V6h1V4h2V3h1V2h3v2h-2v1h1v1h-2v1h-2v1H8v1H7z'],
-    ['ffffff','M8 7h1V5h2V3h2V2h1v1h-1v1h-1v1h-1v1H9v1z']
-  ],
-  head:[
-    ['382420','M2 2h12v12H2z'],['5b3729','M3 3h8v4H3z'],
-    ['bd7750','M3 6h7v7H3z'],['e4a679','M3 6h6v4H3zM4 5h4v1H4z'],
-    ['fff7e8','M3 8h6v1H3z'],['413586','M4 8h1v1H4zM7 8h1v1H7z'],
-    ['bc7652','M5 8h2v2H5zM11 8h2v4h-2z'],['683e30','M4 10h1v1h2v-1h1v2H4z']
-  ],
-  chest:[
-    ['422415','M1 3h14v11H1z'],['e19429','M2 4h12v3H2zM2 8h12v5H2z'],
-    ['9d551b','M2 6h12v1H2zM2 12h12v1H2zM12 8h2v4h-2z'],['ffcf62','M2 4h11v1H2zM2 8h1v4H2z'],
-    ['35261c','M6 6h4v4H6z'],['939da4','M7 6h2v3H7z'],['fff','M7 6h1v2H7z']
-  ],
-  compass:[
-    ['28232e','M5 1h6v1h2v2h2v8h-2v2h-2v1H5v-1H3v-2H1V4h2V2h2z'],
-    ['8e9ba1','M5 2h6v1h2v2h1v6h-2v2H4v-2H2V5h1V3h2z'],
-    ['eee','M5 2h6v1H5zM3 4h2v1H3zM2 5h1v3H2z'],
-    ['34323b','M5 4h6v2h2v4h-2v2H5v-2H3V6h2z'],
-    ['eee','M5 10h1V9h1V8h2v2H7v1H5z'],['ff382d','M7 7h2V6h1V5h2v2h-1v1H9v1H7z']
-  ],
-  settings:[
-    ['585659','M1 9h14v4H1z'],['eae4e1','M1 8h14v3H1z'],['772c19','M3 4h2v5H3zM11 4h2v5h-2zM7 7h2v4H7z'],
-    ['d2261f','M2 3h4v3H2zM10 3h4v3h-4zM6 6h4v3H6z'],['ffd576','M3 3h2v2H3zM11 3h2v2h-2zM7 6h2v2H7z']
-  ],
-  arrow:[
-    ['54412c','M2 7h2V5h2V3h2v3h6v4H8v3H6v-2H4V9H2z'],
-    ['e8e4db','M3 7h2V5h2v6H5V9H3z'],['c39a63','M7 7h6v2H7z']
-  ]
+// Java 26.2 textures and rendered inventory icons. See credits in index.html.
+const icons={
+  grass:'Grass_Block', sapling:'oak_sapling', door:'oak_door', map:'map',
+  book:'writable_book', head:'Player_Head', chest:'Chest', compass:'compass_19',
+  settings:'comparator', arrow:'arrow'
 };
 function artwork(item){
-  return '<svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges">'+
-    pixels[item].map(([fill,d])=>'<path fill="#'+fill+'" d="'+d+'"/>').join('')+'</svg>';
+  return '<img src="items/'+icons[item]+'.png" alt="" draggable="false">';
 }
 const board=document.querySelector('#preview');
 const caption=board.querySelector('.caption');
