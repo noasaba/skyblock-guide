@@ -8,7 +8,8 @@
 <meta name="description" content="NOASABAのスカイブロック入門。木の育て方、丸石製造機の作り方、共有島①〜⑩への行き方、個人島の作成、友達の招待と承認、持ち物と復旧キットの使い方。">
 <link rel="icon" href="items/compass_19.png">
 <link rel="stylesheet" href="style.css?v=20261213h">
-<script defer src="guide.js?v=20261213h"></script>
+<script defer src="guide.js?v=20261214a"></script>
+<script defer src="preview.js?v=20261214a"></script>
 </head>
 <body>
 <header><a href="#start" class="brand"><img src="items/compass_19.png" alt="" width="30" height="30">SkyBlock</a><a href="#commands">コマンド</a><a class="wiki" href="https://noasaba.com/">公式Wiki ↗</a></header>
@@ -25,7 +26,7 @@
 <p>今、のあさばはメンテナンス中です。その間、みんなでスカイブロックをやっています。</p>
 <h2>スカイブロックって何？</h2>
 <p>空に浮かぶ小さな島で暮らす、マイクラのサバイバルです。最初は木が1本と、氷や溶岩入りバケツの入ったチェストが頼りです。</p>
-<p>苗木を植えて森を作ったり、水と溶岩で作った丸石で島を広げたり。家を建てて畑を耕したら、友達の家まで橋を架けるのもいいですね。</p>
+<p>苗木を植えて森を作ったり、水と溶岩で作った丸石で島を広げたり。家を建てて畑を耕したら、同じ共有島に住む友達の家まで橋を架けるのもいいですね。別の島への移動には島選択を使います。</p>
 <h2>どっちの島で遊ぶ？</h2>
 <div class="paths">
 <a href="#shared"><img src="items/Grass_Block.png" alt=""><span><b>みんなの共有島</b>誰でも入れる10の島。みんなで材料を集めて島を広げます。</span></a>
@@ -35,13 +36,13 @@
 <details><summary>サーバーの追加方法と接続先</summary>
 <p>Java版は「マルチプレイ」から「サーバーを追加」を選び、アドレスに <code>noasaba.com</code> と入力します。サーバー名は「NOASABA」で登録しておくと次回も見つけやすくなります。</p>
 <p>統合版で「サーバーを追加」が使える場合は、アドレスに <code>noasaba.com</code>、ポートに <code>19132</code> を入力します。</p></details>
-<p>ログインしたら、ロビーの光の門をくぐってください。島を選ぶ画面が開きます。チャットで <code>/my</code> と送っても開けます。</p>
+<p>ログインすると共通ロビーに戻ります。光の門をくぐるか、案内看板を押すと島を選ぶ画面が開きます。チャットで <code>/my</code> と送っても開けます。</p>
 <a class="practice" href="#practice">棒のメニューをここで試す →</a>
 <h2>島に着いたら</h2>
 <nav aria-label="遊び方"><a href="#first">最初にやること</a><a href="#stone">丸石を作る</a><a href="#rescue">資源をなくした</a><a href="#help">困ったとき</a></nav>
 </section>
 <section id="shared"><small>共有島</small><h2>みんなで遊ぶ</h2><p>ロビーの光の門をくぐって、草ブロックの「空島 1」か、数字の付いた苗木を選んでください。同じ番号を選んだ人と合流できます。</p>
-<p>例えば「3番で遊ぼう」と決めたら、全員が <code>/my</code> を開き、数字の「3」が付いた苗木を選びます。招待は要りません。</p>
+<p>例えば「3番で遊ぼう」と決めたら、全員が <code>/my</code> を開き、数字の「3」が付いた苗木を選びます。通常、共有島に入るための招待は要りません。ただし島主によって参加が制限されている場合は許可が必要です。</p>
 <p>上の列が1〜5番、下の列が6〜10番です。以前から遊んでいた人の建物と荷物は、草ブロックの<strong>空島1</strong>にあります。</p>
 <aside>島ごとに持ち物が変わります。手ぶらになったら、前に遊んだ島を選び直してください。</aside>
 <p>すでに誰かが住んでいたら、まず「どこに建てていい？」と聞いてみてください。まだ木しかなければ、<a href="#first">最初の道具作り</a>から始めます。</p>
@@ -51,15 +52,17 @@
 <div class="board" id="preview">
 <div class="demo-title"><b><img src="items/stick.png" alt="">棒で開くメニュー</b><small>操作見本</small></div>
 
-<div class="jump" hidden><button data-view="portal">ロビー</button><button data-view="island">島の中</button><button data-view="inbox">届いた招待</button><button data-view="reset">最初から</button></div>
+<div class="jump" hidden><button data-view="portal">島選択 (/my)</button><button data-view="island">島の中（見本）</button><button data-view="inbox">届いた招待</button><button data-view="reset">最初から</button></div>
+<p>一覧の練習データ（実際のプレイヤー情報ではありません）</p>
+<div class="jump" hidden aria-label="一覧の練習データ"><button data-scenario="normal">通常</button><button data-scenario="empty">空の一覧</button><button data-scenario="many">46人の一覧</button></div>
 <div class="scene" hidden>
 <div class="window"><div class="caption" tabindex="-1"></div><div class="grid"></div></div>
 <div class="tip"><b></b><span></span></div>
 </div>
-<p id="step" role="status"></p>
+<p id="step" role="status" tabindex="-1"></p>
 <noscript><p>2段目は①〜⑤、3段目は⑥〜⑩。5段目は左から、自分の島、参加中の個人島、届いた招待、友達を招待です。</p></noscript>
 </div>
-<p>ゲームでは専用の棒「空島メニュー」を持って、Java版は右クリック、統合版はタップ。棒を持ったまましゃがんでも開きます。島にいるときはドアの「個人島と招待」から島を選び直せます。</p>
+<p>ゲームでは専用の棒「空島メニュー」を持って、Java版は右クリック、統合版はタップ。棒を持ったまましゃがんでも開きます。島にいるときはドアの「個人島と招待」から島を選び直せます。移動や招待送信などの実行後はメニューが閉じます。必要に応じて棒やコマンドで開き直してください。</p>
 </section>
 <section id="first"><small>新しい島での初日</small><h2>まずは木を切って、苗木を植える</h2>
 <p>木を増やせば道具を作り直せます。最初の1本を切ったら、次の木も植えておきます。</p>
@@ -88,27 +91,27 @@
 </section>
 <section id="invite"><small>友達の島へ</small><h2>招待が届いたら</h2>
 <figure><img src="invite.png" width="936" height="384" loading="lazy" alt="選択画面の5段目、左から6枠目の本が「届いた招待」"><figcaption>操作見本　｜　5段目の本 → 島主の名前で承認</figcaption></figure>
-<ol><li><code>/my</code> を開き、5段目の本<strong>「届いた招待」</strong>を選びます。</li><li>招待してくれた島主の名前を選ぶと、その島に移動します。</li><li>次回からは地図の<strong>「参加中の個人島」</strong>で島主を選ぶだけ。島主がオフラインでも遊べます。</li></ol>
+<ol><li><code>/my</code> を開き、5段目の本<strong>「届いた招待」</strong>を選びます。</li><li>招待してくれた島主の名前を選ぶと承認され、島への移動が試みられます。参加条件や着地点の状態によっては移動できない場合があります。</li><li>次回からは地図の<strong>「参加中の個人島」</strong>で島主を選ぶだけ。島主がオフラインでも、メンバーであれば移動できます。</li></ol>
 <details><summary>コマンドで参加する場合</summary><p>Alex の部分を島主の名前に替えます。</p>
 <div class="cmd"><span>初めての承認</span><code>/my accept Alex</code></div>
 <div class="cmd"><span>承認済みの島へ</span><code>/my visit Alex</code></div></details>
-<aside>招待は<strong>10分間</strong>有効です。承認前にサーバーが再起動した場合も失効します。表示されないときは、もう一度招待してもらいましょう。</aside></section>
+<aside>招待は<strong>10分間</strong>有効です。承認前にサーバーが再起動した場合も失効します。有効な招待がない場合は中央に紙「該当する人がいません」が表示されます。もう一度招待してもらいましょう。3種類の一覧は1ページ45人までで、最下段左の矢印が「前へ」、右が「次へ」、中央が島選択に戻る矢印です。</aside></section>
 <section id="own"><small>個人島</small><h2>ひとりで遊ぶ、友達を呼ぶ</h2>
 <p>友達に招待された人は、自分の島を作らずに参加できます。</p><a class="next" href="#invite">届いた招待から友達の島に行く →</a>
 <h3>自分の島を作るには</h3>
-<ol><li><code>/my</code> を開き、ドアの<strong>「個人島を作る」</strong>を選びます。無料で1人1島まで作れます。</li><li>チャットに完成のお知らせが出たら、もう一度 <code>/my</code> を開いて<strong>「自分の島」</strong>を選びます。</li></ol><p>次回からは <code>/my home</code> で直接戻れます。</p>
+<ol><li><code>/my</code> を開き、ドアの<strong>「個人島を作る」</strong>を選びます。無料で1人1島まで作れます。選ぶとメニューは閉じ、島の生成が始まります。準備中・空き枠不足などで作成できない場合はチャットを確認してください。</li><li>チャットに完成のお知らせが出たら、もう一度 <code>/my</code> を開いて<strong>「自分の島」</strong>を選びます。</li></ol><p>次回からは <code>/my home</code> で直接戻れます。</p>
 <p><a class="next" href="#first">島に着いたら、最初にやること →</a></p>
-<h3>友達を呼ぶには</h3><p>友達がログインしている間に <code>/my</code> を開き、顔の「友達を招待」から相手の名前を選びます。友達には<a href="#invite">招待の受け方</a>を送ってください。</p>
+<h3>友達を呼ぶには</h3><p>自分の個人島の完成後、友達がログインしている間に <code>/my</code> を開き、顔の「友達を招待」から相手の名前を選びます。個人島がまだなければ一覧は開かず、チャットで作成を促されます。送信後はメニューが閉じ、チャットに結果が出ます。友達には<a href="#invite">招待の受け方</a>を送ってください。</p>
 <details><summary>コマンドで招待する場合</summary><p>島主が Alex、友達が Steve の場合です。</p>
 <div class="cmd"><span>Alex が送信</span><code>/my invite Steve</code></div>
 <div class="cmd"><span>Steve が承認</span><code>/my accept Alex</code></div></details>
 </section>
-<section id="rescue"><small>復旧キット</small><h2>苗木や水、溶岩を失ったら</h2><p>参加中の島の地上で持ち物を4枠空け、棒のチェスト「復旧キットを受け取る」を選ぶか、<code>/rescue</code> を入力します。島全体で10分に1回、次の4種類を受け取れます。</p><div class="kit"><span><img src="items/oak_sapling.png" alt="">苗木 ×1</span><span><img src="items/Dirt.png" alt="">土 ×2</span><span><img src="items/water_bucket.png" alt="">水入りバケツ ×1</span><span><img src="items/lava_bucket.png" alt="">溶岩入りバケツ ×1</span></div><figure><img src="rescue.png" width="936" height="384" loading="lazy" alt="島のメニューで左から3枠目のチェストを選ぶ"><figcaption>操作見本　｜　島で棒を使い、左から3つ目のチェストを選択</figcaption></figure><p>残り時間が表示されたら、この島で前回受け取ってから10分たっていません。先に島のチェストを確認してみてください。</p></section>
+<section id="rescue"><small>復旧キット</small><h2>苗木や水、溶岩を失ったら</h2><p>参加中の島の地上で持ち物を4枠空け、棒のチェスト「復旧キットを受け取る」を選ぶか、<code>/rescue</code> を入力します。島全体で10分に1回、次の4種類を受け取れます。</p><div class="kit"><span><img src="items/oak_sapling.png" alt="">苗木 ×1</span><span><img src="items/Dirt.png" alt="">土 ×2</span><span><img src="items/water_bucket.png" alt="">水入りバケツ ×1</span><span><img src="items/lava_bucket.png" alt="">溶岩入りバケツ ×1</span></div><figure><img src="rescue.png" width="936" height="384" loading="lazy" alt="島のメニューで左から3枠目のチェストを選ぶ"><figcaption>操作見本　｜　島で棒を使い、左から3つ目のチェストを選択</figcaption></figure><p>残り時間が表示されたら、この島で前回受け取ってから10分たっていません。この制限はサーバーの再起動後も続きます。先に島のチェストを確認してみてください。</p></section>
 <section id="help"><small>よくある質問</small><h2>困ったときは</h2>
 <details open><summary>持ち物が消えた？</summary><p>所持品・防具・オフハンド・エンダーチェスト・経験値は島ごとに保存されます。ロビーや初めての島で手ぶらでも、元の島を選ぶと戻ります。移行前の荷物は①です。</p></details>
 <details><summary>なぜ素手でも速く掘れるの？</summary><p>このサーバーの採掘速度は、どのワールドでも通常の<strong>4倍</strong>です。素手でも剣でも有効です。鉱石などをアイテムとして回収するには、適した道具が必要です。</p></details>
 <details><summary>作物の育ち方は？</summary><p>全ワールドのランダムティックを通常の3から9に増やしています。育つ速さは作物の種類や光、水などの条件でも変わります。</p></details>
-<details><summary>棒がない、メニューが開かない</summary><p>持ち物を1枠空けて <code>/stick</code> を入力します。普通の棒では開けません。島選択は <code>/my</code>、現在地のメニューは <code>/menu</code> で開けます。</p></details>
+<details><summary>棒がない、メニューが開かない</summary><p>持ち物を1枠空けて <code>/stick</code> を入力します。普通の棒では開けません。しゃがむ操作では専用の棒をメインハンドに持ってください。島選択は <code>/my</code>、現在地のメニューは <code>/menu</code> で開けます。</p></details>
 
 <details><summary>ホームとロビーの違いは？</summary><p><code>/spawn</code> は共通ロビー、<code>/home</code> は今いる島のホーム、<code>/my home</code> は自分で作った個人島です。ロビーで <code>/home</code> を使うと島の選択画面が開きます。</p></details>
 <details><summary>移動できない、着地点が危ないと表示される</summary><p>乗り物から降り、カーソルでつかんだアイテムをしまって再試行します。自分の個人島なら <code>/my home</code>、共有島なら <code>/my</code> で元の番号を選びます。ホームが塞がっているときは、同じ島の近くの足場を探します。足場が見つからなければ、ホームの少し上に十分な空きがある場合に限り、3×3の土の足場を作って移動します。建物やチェストはそのままです。戻れない場合は、島番号か島主名・時刻・表示されたメッセージを運営に伝えてください。</p></details>
@@ -129,10 +132,10 @@
 <div class="cmd"><span>招待を承認する</span><code>/my accept 島主名</code></div>
 <div class="cmd"><span>参加中の個人島へ</span><code>/my visit 島主名</code></div>
 <div class="cmd"><span>自分の島のメンバーを確認</span><code>/my members</code></div>
-<div class="cmd"><span>自分の島からメンバーを外す</span><code>/my kick 名前</code></div>
-<div class="cmd"><span>今いる友達の島から脱退する</span><code>/my leave</code></div><p id="notice" role="status"></p>
+<div class="cmd"><span>自分の島からメンバーを外す・オンラインの相手への招待を取り消す</span><code>/my kick 名前</code></div>
+<div class="cmd"><span>参加先の個人島から脱退する（島主は不可）</span><code>/my leave</code></div><p id="notice" role="status"></p>
 </section>
-<p class="credits">このガイドは非公式です。Mojang または Microsoft の承認・提携を受けていません。<br><a href="https://minecraft.wiki/w/Ice">氷が水になる条件（Minecraft Wiki）</a><br>アイテム画像 © Mojang AB　出典　<a href="https://mcasset.cloud/26.2/assets/minecraft/textures/">Java版 26.2（MC Assets）</a>・<a href="https://minecraft.wiki/w/Category:Inventory_icons">Minecraft Wiki</a>。メニューは練習用に再現しています。</p>
+<p class="credits">このガイドはMinecraftの非公式ガイドです。Mojang または Microsoft の承認・提携を受けていません。<br><a href="https://minecraft.wiki/w/Ice">氷が水になる条件（Minecraft Wiki）</a><br>アイテム画像 © Mojang AB　出典　<a href="https://mcasset.cloud/26.2/assets/minecraft/textures/">Java版 26.2（MC Assets）</a>・<a href="https://minecraft.wiki/w/Category:Inventory_icons">Minecraft Wiki</a>。メニューは練習用に再現しています。</p>
 </main>
 <footer>NOASABA SkyBlock　·　プレイヤーガイド <a href="#top">目次へ ↑</a></footer>
 </body></html>
